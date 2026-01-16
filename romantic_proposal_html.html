@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una Pregunta Especial 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Estrellas de fondo */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeInScale 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .heart-icon {
+            font-size: 80px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            display: inline-block;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px rgba(233, 30, 99, 0.5));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(1.1); }
+            20% { transform: scale(0.95); }
+        }
+
+        h1 {
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #e91e63, #9c27b0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            animation: fadeIn 1s ease-out 0.3s both;
+            font-weight: bold;
+        }
+
+        .question {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            animation: fadeIn 1s ease-out 0.6s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .buttons-container {
+            position: relative;
+            height: 200px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 18px 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-yes {
+            background: linear-gradient(45deg, #f093fb, #f5576c);
+            color: white;
+            top: 20px;
+            animation: fadeIn 1s ease-out 0.9s both, pulse 2s infinite;
+            box-shadow: 0 8px 20px rgba(245, 87, 108, 0.4);
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 8px 20px rgba(245, 87, 108, 0.4); }
+            50% { box-shadow: 0 8px 30px rgba(245, 87, 108, 0.7), 0 0 20px rgba(245, 87, 108, 0.5); }
+        }
+
+        .btn-yes:hover {
+            transform: translateX(-50%) scale(1.1) rotate(-2deg);
+            box-shadow: 0 12px 40px rgba(245, 87, 108, 0.6), 0 0 30px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-yes:active {
+            transform: translateX(-50%) scale(0.95);
+        }
+
+        .btn-no {
+            background: linear-gradient(45deg, #a8a8a8, #7a7a7a);
+            color: white;
+            top: 100px;
+            transition: all 0.2s ease;
+            animation: fadeIn 1s ease-out 1.2s both;
+            box-shadow: 0 8px 20px rgba(122, 122, 122, 0.4);
+        }
+
+        .btn-no:hover {
+            transform: translateX(-50%) scale(0.95);
+            background: linear-gradient(45deg, #949494, #666666);
+            box-shadow: 0 4px 15px rgba(122, 122, 122, 0.5);
+        }
+
+        /* Pantalla de segunda oportunidad */
+        .second-chance-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #4a5568 0%, #2d3748 50%, #1a202c 100%);
+            z-index: 1000;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .second-chance-screen.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .second-chance-content {
+            text-align: center;
+            padding: 20px;
+            animation: shakeIn 0.8s ease-out;
+        }
+
+        @keyframes shakeIn {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+            20%, 40%, 60%, 80% { transform: translateX(10px); }
+        }
+
+        .second-chance-card {
+            background: white;
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            max-width: 600px;
+        }
+
+        .sad-icon {
+            font-size: 100px;
+            animation: sadBounce 1s ease-out;
+        }
+
+        @keyframes sadBounce {
+            0%, 100% { transform: translateY(0); }
+            25% { transform: translateY(-20px); }
+            50% { transform: translateY(0); }
+            75% { transform: translateY(-10px); }
+        }
+
+        .second-chance-title {
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 20px 0;
+        }
+
+        .second-chance-message {
+            font-size: 1.3em;
+            color: #555;
+            line-height: 1.8;
+            margin: 20px 0 30px 0;
+        }
+
+        .btn-retry {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 18px 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .btn-retry:hover {
+            transform: scale(1.1) rotate(2deg);
+            box-shadow: 0 12px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        /* Pantalla de éxito */
+        .success-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 50%, #fec8d8 100%);
+            z-index: 1000;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .success-screen.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .success-content {
+            text-align: center;
+            padding: 20px;
+            animation: bounceIn 0.8s ease-out;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .success-card {
+            background: white;
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+        }
+
+        .success-icon {
+            font-size: 100px;
+            animation: rotateScale 1s ease-out;
+        }
+
+        @keyframes rotateScale {
+            0% {
+                transform: rotate(0deg) scale(0);
+            }
+            50% {
+                transform: rotate(180deg) scale(1.2);
+            }
+            100% {
+                transform: rotate(360deg) scale(1);
+            }
+        }
+
+        .success-title {
+            font-size: 3em;
+            background: linear-gradient(45deg, #e91e63, #9c27b0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .success-message {
+            font-size: 1.4em;
+            color: #555;
+            line-height: 1.8;
+            margin-top: 20px;
+        }
+
+        /* Corazones flotantes */
+        .floating-heart {
+            position: fixed;
+            font-size: 30px;
+            opacity: 0;
+            pointer-events: none;
+            animation: floatUp 3s ease-in-out;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-1000px) rotate(360deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .question {
+                font-size: 1.2em;
+            }
+            
+            .btn {
+                padding: 15px 40px;
+                font-size: 1.1em;
+            }
+            
+            .success-title, .second-chance-title {
+                font-size: 2em;
+            }
+            
+            .success-message, .second-chance-message {
+                font-size: 1.1em;
+            }
+
+            .heart-icon {
+                font-size: 60px;
+            }
+
+            .success-icon, .sad-icon {
+                font-size: 80px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card, .success-card, .second-chance-card {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 1.6em;
+            }
+            
+            .question {
+                font-size: 1em;
+            }
+            
+            .btn {
+                padding: 12px 30px;
+                font-size: 1em;
+            }
+
+            .buttons-container {
+                height: 180px;
+            }
+
+            .btn-no {
+                top: 90px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <div class="container" id="mainContainer">
+        <div class="card">
+            <div class="heart-icon">💖</div>
+            <h1>Una Pregunta Especial</h1>
+            <p class="question">
+                Me haces sonreír cada día y llenas mi vida de alegría...<br>
+                ¿Quieres ser mi novia?
+            </p>
+            <div class="buttons-container">
+                <button class="btn btn-yes" onclick="handleYes()">
+                    <span>¡Sí, quiero! 💕</span>
+                </button>
+                <button class="btn btn-no" id="btnNo" onmouseover="moveButton()" ontouchstart="moveButton(event)" onclick="handleNo()">
+                    <span>No</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="second-chance-screen" id="secondChanceScreen">
+        <div class="second-chance-content">
+            <div class="second-chance-card">
+                <div class="sad-icon">😢💔</div>
+                <h2 class="second-chance-title">¿Estás segura?</h2>
+                <p class="second-chance-message">
+                    Entiendo si necesitas tiempo para pensarlo...<br><br>
+                    Pero quiero que sepas que eres muy especial para mí y prometo hacerte feliz cada día. 🌟<br><br>
+                    ¿Me darías una oportunidad de demostrarte lo increíble que podemos ser juntos?
+                </p>
+                <button class="btn-retry" onclick="giveSecondChance()">
+                    <span>Dame una oportunidad 💝</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="success-screen" id="successScreen">
+        <div class="success-content">
+            <div class="success-card">
+                <div class="success-icon">🎉💝🎊</div>
+                <h2 class="success-title">¡Sabía que dirías que sí!</h2>
+                <p class="success-message">
+                    ¡Me has hecho la persona más feliz del mundo! 😍<br><br>
+                    Prometo hacerte sonreír cada día, cuidarte, apoyarte y amarte con todo mi corazón.<br><br>
+                    Este es solo el comienzo de nuestra hermosa historia juntos. 💕✨
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const btnNo = document.getElementById('btnNo');
+        const successScreen = document.getElementById('successScreen');
+        const secondChanceScreen = document.getElementById('secondChanceScreen');
+        const mainContainer = document.getElementById('mainContainer');
+        let noClickCount = 0;
+
+        // Crear estrellas de fondo
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        createStars();
+
+        function moveButton(event) {
+            if (event) {
+                event.preventDefault();
+            }
+            
+            const container = btnNo.parentElement;
+            const containerRect = container.getBoundingClientRect();
+            
+            const maxX = containerRect.width - btnNo.offsetWidth;
+            const maxY = containerRect.height - btnNo.offsetHeight;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+            btnNo.style.transform = 'none';
+        }
+
+        function handleNo() {
+            noClickCount++;
+            if (noClickCount === 1) {
+                secondChanceScreen.classList.add('active');
+            }
+        }
+
+        function giveSecondChance() {
+            secondChanceScreen.classList.remove('active');
+        }
+
+        function handleYes() {
+            successScreen.classList.add('active');
+            createFloatingHearts();
+            createConfetti();
+        }
+
+        function createFloatingHearts() {
+            const hearts = ['💖', '💕', '💗', '💓', '💝'];
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart';
+                    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.bottom = '0';
+                    heart.style.animationDelay = Math.random() * 0.5 + 's';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 3000);
+                }, i * 100);
+            }
+        }
+
+        function createConfetti() {
+            const colors = ['#ff6b9d', '#c06c84', '#fec8d8', '#f093fb', '#667eea'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'fixed';
+                    confetti.style.width = '10px';
+                    confetti.style.height = '10px';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-20px';
+                    confetti.style.opacity = '1';
+                    confetti.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+                    confetti.style.transition = 'all 3s ease-out';
+                    confetti.style.pointerEvents = 'none';
+                    confetti.style.borderRadius = '50%';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        confetti.style.top = '100vh';
+                        confetti.style.opacity = '0';
+                        confetti.style.transform = 'rotate(' + (Math.random() * 720) + 'deg)';
+                    }, 50);
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 3000);
+                }, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
